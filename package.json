@@ -1,0 +1,46 @@
+{
+  "name": "floatdock",
+  "version": "1.0.0",
+  "description": "浮坞 FloatDock — 极简桌面悬浮球与可配置动作面板",
+  "main": "./out/main/index.js",
+  "author": "FloatDock",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "test": "tsx --test tests/*.test.ts",
+    "test:e2e": "node scripts/e2e.mjs",
+    "test:os": "node scripts/os-smoke.mjs",
+    "tauri:dev": "npm --prefix tauri run dev",
+    "tauri:build": "npm --prefix tauri run build",
+    "tauri:e2e": "node scripts/tauri-e2e.mjs",
+    "measure": "node scripts/measure-runtime.mjs",
+    "measure:tauri": "node scripts/measure-tauri.mjs",
+    "icons": "node scripts/generate-icons.mjs",
+    "dist": "npm run build && electron-builder --win",
+    "dist:dir": "npm run build && electron-builder --win --dir"
+  },
+  "dependencies": {
+    "cross-spawn": "^7.1.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/cross-spawn": "^6.0.6",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "electron": "42.11.18",
+    "electron-builder": "^26.18.1",
+    "electron-vite": "^5.0.0",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.8"
+  }
+}

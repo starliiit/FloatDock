@@ -1,0 +1,16 @@
+{
+  "name": "floatdock-tauri",
+  "private": true,
+  "version": "1.0.0",
+  "description": "FloatDock Tauri variant: same React UI, Rust + system WebView2 backend",
+  "scripts": {
+    "dev": "tauri dev --target x86_64-pc-windows-gnu",
+    "build": "tauri build --target x86_64-pc-windows-gnu",
+    "build:exe": "tauri build --target x86_64-pc-windows-gnu --no-bundle",
+    "build:debug": "tauri build --debug --no-bundle --target x86_64-pc-windows-gnu",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  }
+}

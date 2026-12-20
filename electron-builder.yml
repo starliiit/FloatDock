@@ -1,0 +1,50 @@
+appId: com.floatdock.app
+productName: FloatDock
+copyright: Copyright © 2026 FloatDock
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - out/**/*
+  - package.json
+
+extraResources:
+  - from: resources
+    to: resources
+    filter:
+      - '**/*'
+
+asar: true
+
+# Reuse the Electron runtime already installed in node_modules. This avoids
+# re-downloading the ~140 MB archive on every package run (and works offline).
+electronDist: node_modules/electron/dist
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: FloatDock-${version}-Setup.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 浮坞 FloatDock
+  uninstallDisplayName: 浮坞 FloatDock
+  installerLanguages:
+    - zh_CN
+    - en_US
+
+linux:
+  target:
+    - AppImage
+  category: Utility
+  icon: build/icon.png
+  artifactName: FloatDock-${version}.${ext}

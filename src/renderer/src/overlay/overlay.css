@@ -1,0 +1,493 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Segoe UI Variable Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI',
+    'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+  user-select: none;
+  cursor: default;
+}
+
+button {
+  font-family: inherit;
+}
+
+.overlay {
+  position: relative;
+  /* Authored in base px and uniformly zoomed for the configured Dock size. */
+  zoom: var(--zoom, 1);
+  width: calc(100vw / var(--zoom, 1));
+  height: calc(100vh / var(--zoom, 1));
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ------------------------------- ball ---------------------------------- */
+
+.ball-anchor {
+  position: absolute;
+  width: var(--ball-size);
+  height: var(--ball-size);
+  transform: translate(-50%, -50%);
+  z-index: 20;
+}
+
+.ball {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  outline: none;
+  cursor: pointer;
+  color: inherit;
+  background: transparent;
+  -webkit-app-region: no-drag;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  user-select: none;
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    box-shadow 0.22s ease,
+    background 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.ball > * {
+  position: relative;
+  z-index: 2;
+}
+
+.ball__decor,
+.ball__dot {
+  display: none;
+}
+
+.ball-mark {
+  position: relative;
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  color: inherit;
+  pointer-events: none;
+}
+
+.ball-mark__logo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition:
+    transform 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.3),
+    opacity 0.2s ease;
+}
+
+.ball-mark__cross {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: rotate(-45deg) scale(0.55);
+  transition:
+    transform 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.3),
+    opacity 0.2s ease;
+}
+
+.ball-mark__cross i {
+  position: absolute;
+  display: block;
+  width: 18px;
+  height: 2.6px;
+  border-radius: 3px;
+  background: currentColor;
+}
+
+.ball-mark__cross i:nth-child(1) {
+  transform: rotate(45deg);
+}
+
+.ball-mark__cross i:nth-child(2) {
+  transform: rotate(-45deg);
+}
+
+.ball-mark.is-open .ball-mark__logo {
+  opacity: 0;
+  transform: scale(0.35) rotate(70deg);
+}
+
+.ball-mark.is-open .ball-mark__cross {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+/* ------------------------------ cluster -------------------------------- */
+
+.cluster {
+  position: absolute;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  transform-origin: var(--origin, left top);
+  animation: cluster-in 0.26s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  pointer-events: auto;
+}
+
+.overlay[data-corner^='right'] .cluster {
+  align-items: flex-end;
+}
+
+.overlay[data-corner^='left'][data-corner$='top'] .cluster {
+  transform-origin: left top;
+}
+.overlay[data-corner^='right'][data-corner$='top'] .cluster {
+  transform-origin: right top;
+}
+.overlay[data-corner^='left'][data-corner$='bottom'] .cluster {
+  transform-origin: left bottom;
+}
+.overlay[data-corner^='right'][data-corner$='bottom'] .cluster {
+  transform-origin: right bottom;
+}
+
+.cluster.is-leaving {
+  animation: cluster-out 0.17s ease-in both;
+  pointer-events: none;
+}
+
+.cluster.is-leaving .tile {
+  animation: none !important;
+}
+
+.cluster__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), 68px);
+  gap: 14px;
+  width: max-content;
+}
+
+.cluster__empty {
+  grid-column: 1 / -1;
+  width: 220px;
+  min-height: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 14px;
+  border-radius: 18px;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  color: inherit;
+  background: rgba(17, 19, 26, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.cluster__empty strong {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cluster__empty span {
+  opacity: 0.75;
+}
+
+/* ------------------------------- tile ---------------------------------- */
+
+.tile {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  animation: tile-in 0.4s cubic-bezier(0.18, 0.9, 0.28, 1.16) both;
+  animation-delay: calc(var(--i, 0) * 36ms + 16ms);
+  transition:
+    transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    box-shadow 0.18s ease,
+    background 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.tile__face {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+  transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.tile__glyph {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tile:hover .tile__face {
+  transform: scale(1.06);
+}
+
+.tile__index {
+  display: none;
+}
+
+.tile__name {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 8px);
+  left: 50%;
+  max-width: 170px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: rgba(15, 17, 23, 0.88);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -4px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.tile:hover .tile__name,
+.tile:focus-visible .tile__name {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.tile__status {
+  position: absolute;
+  z-index: 5;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a7f3d0;
+  opacity: 0;
+  transform: scale(0.4);
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.tile.is-running .tile__status {
+  opacity: 1;
+  transform: scale(1);
+  animation: status-pulse 1.4s ease-in-out infinite;
+}
+
+.tile.is-launching .tile__face {
+  animation: face-bounce 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+/* ------------------------------- toast --------------------------------- */
+
+.toast {
+  position: absolute;
+  z-index: 60;
+  left: 50%;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 330px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(16, 18, 24, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+  animation: toast-in 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+.toast svg {
+  flex: none;
+}
+
+.toast > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toast--error {
+  background: #b42318;
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+/* Compact notification pill shown above the ball while collapsed (script
+   completion etc.). It stays inside the 140px base window and clears the
+   68px ball with a small gap; higher specificity keeps it compact in all
+   three themes. */
+.overlay .toast.toast--ball {
+  top: 6px;
+  bottom: auto;
+  max-width: calc(100% - 12px);
+  padding: 3px 8px;
+  gap: 3px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(21, 23, 30, 0.9);
+  color: #fff;
+  font-family: 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.35;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  backdrop-filter: none;
+}
+
+.overlay .toast.toast--ball svg {
+  width: 10px;
+  height: 10px;
+}
+
+.overlay .toast.toast--ball.toast--error {
+  background: #b42318;
+  color: #fff;
+}
+
+.overlay[data-ball-hidden='true'] .ball-anchor {
+  opacity: 0;
+}
+
+/* ----------------------------- keyframes ------------------------------- */
+
+@keyframes cluster-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--enter-x, 10px), var(--enter-y, 10px)) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes cluster-out {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(calc(var(--enter-x, 10px) * 0.5), calc(var(--enter-y, 10px) * 0.5)) scale(0.9);
+  }
+}
+
+@keyframes tile-in {
+  0% {
+    opacity: 0;
+    transform: translate(var(--enter-x, 12px), var(--enter-y, 12px)) scale(0.4);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes face-bounce {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(0.82) rotate(-6deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cluster,
+  .tile,
+  .toast {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+}

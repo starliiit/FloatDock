@@ -1,0 +1,390 @@
+/* Generated text emblems: 1–4 English letters or 1–2 Chinese characters, six
+   palettes + layouts. Inner sizes use container query units so the same mark
+   scales from a 28px preview to a 68px dock tile. */
+.letter-mark {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 28%;
+  background: var(--lm-bg);
+  color: var(--lm-fg);
+  container-type: size;
+  font-family: 'Arial Black', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  font-weight: 900;
+  line-height: 1;
+  user-select: none;
+  isolation: isolate;
+}
+
+.lm__deco {
+  position: absolute;
+  z-index: 1;
+  display: block;
+}
+
+.lm__text {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0 4cqw;
+  font-size: 46cqw;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.letter-mark[data-script='latin'][data-len='1'] .lm__text {
+  font-size: 56cqw;
+  letter-spacing: 0;
+}
+.letter-mark[data-script='latin'][data-len='2'] .lm__text {
+  font-size: 46cqw;
+}
+.letter-mark[data-script='latin'][data-len='3'] .lm__text {
+  font-size: 35cqw;
+}
+.letter-mark[data-script='latin'][data-len='4'] .lm__text {
+  font-size: 28cqw;
+  letter-spacing: -0.06em;
+}
+
+.letter-mark[data-script='han'] .lm__text {
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Arial Black', sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+}
+.letter-mark[data-script='han'][data-len='1'] .lm__text {
+  font-size: 52cqw;
+}
+.letter-mark[data-script='han'][data-len='2'] .lm__text {
+  font-size: 38cqw;
+}
+
+/* 0 — Diagonal stripe behind the text */
+.lm-0 .lm__deco--a {
+  left: -24%;
+  top: 42%;
+  width: 148%;
+  height: 16cqw;
+  background: var(--lm-accent);
+  transform: rotate(-42deg);
+}
+.lm-0 .lm__deco--b {
+  right: 11%;
+  top: 10%;
+  width: 11cqw;
+  height: 11cqw;
+  border: 2.4cqw solid var(--lm-soft);
+  border-radius: 50%;
+}
+.lm-0 .lm__text {
+  transform: rotate(-4deg);
+}
+
+/* 1 — Left-aligned typography with an accent rail and underline */
+.lm-1 .lm__text {
+  justify-content: flex-start;
+  padding-left: 10%;
+  padding-right: 17%;
+  font-size: 40cqw;
+}
+.lm-1[data-len='1'] .lm__text {
+  font-size: 48cqw;
+}
+.lm-1[data-len='3'] .lm__text {
+  font-size: 30cqw;
+}
+.lm-1[data-len='4'] .lm__text {
+  font-size: 24.5cqw;
+}
+.lm-1[data-script='han'][data-len='1'] .lm__text {
+  font-size: 46cqw;
+}
+.lm-1[data-script='han'][data-len='2'] .lm__text {
+  font-size: 33cqw;
+}
+.lm-1 .lm__deco--a {
+  top: 12%;
+  right: 8%;
+  width: 9cqw;
+  height: 38cqw;
+  border-radius: 6cqw;
+  background: var(--lm-accent);
+}
+.lm-1 .lm__deco--b {
+  left: 10%;
+  bottom: 12%;
+  width: 26cqw;
+  height: 5cqw;
+  border-radius: 4cqw;
+  background: var(--lm-soft);
+}
+
+/* 2 — Orbit disc top-right, soft ring bottom-left, text grounded bottom-left */
+.lm-2 .lm__deco--a {
+  top: -22%;
+  right: -22%;
+  width: 76cqw;
+  height: 76cqw;
+  border-radius: 50%;
+  background: var(--lm-accent);
+}
+.lm-2 .lm__deco--b {
+  left: -14%;
+  bottom: -16%;
+  width: 54cqw;
+  height: 54cqw;
+  box-sizing: border-box;
+  border: 6cqw solid var(--lm-soft);
+  border-radius: 50%;
+}
+.lm-2 .lm__text {
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0 6cqw 13cqw 10cqw;
+  font-size: 42cqw;
+}
+.lm-2[data-len='1'] .lm__text {
+  font-size: 50cqw;
+}
+.lm-2[data-len='3'] .lm__text {
+  font-size: 32cqw;
+}
+.lm-2[data-len='4'] .lm__text {
+  font-size: 26cqw;
+}
+.lm-2[data-script='han'][data-len='1'] .lm__text {
+  font-size: 46cqw;
+}
+.lm-2[data-script='han'][data-len='2'] .lm__text {
+  font-size: 34cqw;
+}
+
+/* 3 — Constructivist grid with accent square + soft ring in opposite corners */
+.lm-3 .lm__deco--a {
+  top: 11%;
+  right: 11%;
+  width: 15cqw;
+  height: 15cqw;
+  background: var(--lm-accent);
+}
+.lm-3 .lm__deco--b {
+  left: 9%;
+  bottom: 12%;
+  width: 15cqw;
+  height: 15cqw;
+  box-sizing: border-box;
+  border: 3.6cqw solid var(--lm-soft);
+  border-radius: 50%;
+}
+.lm-3 .lm__text {
+  padding: 0 7cqw;
+}
+
+/* 4 — Split field: accent band on the left, text sits in the right field */
+.lm-4 .lm__deco--a {
+  inset: 0 auto 0 0;
+  width: 30%;
+  height: 100%;
+  background: var(--lm-accent);
+}
+.lm-4 .lm__deco--b {
+  right: 8%;
+  bottom: 9%;
+  width: 13cqw;
+  height: 3.2cqw;
+  border-radius: 2cqw;
+  background: var(--lm-soft);
+}
+.lm-4 .lm__text {
+  padding-left: 32%;
+  padding-right: 3%;
+  font-size: 36cqw;
+}
+.lm-4[data-len='1'] .lm__text {
+  font-size: 42cqw;
+}
+.lm-4[data-len='3'] .lm__text {
+  font-size: 27cqw;
+}
+.lm-4[data-len='4'] .lm__text {
+  font-size: 21.5cqw;
+  letter-spacing: -0.06em;
+}
+.lm-4[data-script='han'][data-len='1'] .lm__text {
+  font-size: 40cqw;
+}
+.lm-4[data-script='han'][data-len='2'] .lm__text {
+  font-size: 30cqw;
+}
+
+/* 5 — Ring badge with a small accent dot */
+.lm-5 .lm__deco--a {
+  top: 8%;
+  left: 8%;
+  width: 84cqw;
+  height: 84cqw;
+  box-sizing: border-box;
+  border: 4cqw solid var(--lm-accent);
+  border-radius: 50%;
+}
+.lm-5 .lm__deco--b {
+  right: 5%;
+  bottom: 6%;
+  width: 12cqw;
+  height: 12cqw;
+  border-radius: 50%;
+  background: var(--lm-accent);
+}
+.lm-5 .lm__text {
+  padding: 0 10cqw;
+  font-size: 38cqw;
+}
+.lm-5[data-len='1'] .lm__text {
+  font-size: 46cqw;
+}
+.lm-5[data-len='3'] .lm__text {
+  font-size: 29cqw;
+}
+.lm-5[data-len='4'] .lm__text {
+  font-size: 23.5cqw;
+}
+.lm-5[data-script='han'][data-len='1'] .lm__text {
+  font-size: 42cqw;
+}
+.lm-5[data-script='han'][data-len='2'] .lm__text {
+  font-size: 32cqw;
+}
+
+/* ==========================================================================
+   Procedural compositions (style >= 6)
+   Palette, font size, rotation and decor geometry come from inline variables
+   and recipe styles; these rules only describe the constrained layouts.
+   ========================================================================== */
+
+.letter-mark.lm-random .lm__deco--c {
+  inset: 0;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.letter-mark.lm-random .lm__deco--a,
+.letter-mark.lm-random .lm__deco--b {
+  display: block;
+  z-index: 1;
+  box-sizing: border-box;
+  transform-origin: center;
+}
+
+.letter-mark.lm-random[data-accent='circle'] .lm__deco--a {
+  border-radius: 50%;
+  background: var(--lm-accent);
+}
+
+.letter-mark.lm-random[data-accent='ring'] .lm__deco--a {
+  border: var(--deco-stroke) solid var(--lm-accent);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.letter-mark.lm-random[data-accent='square'] .lm__deco--a {
+  border-radius: 18%;
+  background: var(--lm-accent);
+}
+
+.letter-mark.lm-random[data-accent='pill'] .lm__deco--a {
+  border-radius: 999px;
+  background: var(--lm-accent);
+}
+
+.letter-mark.lm-random[data-secondary='dot'] .lm__deco--b {
+  border-radius: 50%;
+  background: var(--lm-accent);
+}
+
+.letter-mark.lm-random[data-secondary='ring'] .lm__deco--b {
+  border: var(--deco-stroke) solid var(--lm-accent);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.letter-mark.lm-random[data-secondary='bar'] .lm__deco--b {
+  border-radius: 999px;
+  background: var(--lm-accent);
+}
+
+.letter-mark.lm-random[data-secondary-tone='soft'][data-secondary='dot'] .lm__deco--b,
+.letter-mark.lm-random[data-secondary-tone='soft'][data-secondary='bar'] .lm__deco--b {
+  background: var(--lm-soft);
+}
+
+.letter-mark.lm-random[data-secondary-tone='soft'][data-secondary='ring'] .lm__deco--b {
+  border-color: var(--lm-soft);
+}
+
+.letter-mark.lm-random[data-script][data-len] .lm__text {
+  font-size: var(--lm-fs);
+  transform: rotate(var(--lm-rot));
+  transform-origin: center;
+}
+
+.letter-mark.lm-random[data-script][data-layout='center'] .lm__text {
+  align-items: center;
+  justify-content: center;
+  padding: 0 6cqw;
+}
+
+.letter-mark.lm-random[data-script][data-layout='bottom-left'] .lm__text {
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0 14cqw 12cqw 10cqw;
+}
+
+.letter-mark.lm-random[data-script][data-layout='bottom-right'] .lm__text {
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0 10cqw 12cqw 14cqw;
+}
+
+.letter-mark.lm-random[data-script][data-layout='top-left'] .lm__text {
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 12cqw 14cqw 0 10cqw;
+}
+
+.letter-mark.lm-random[data-script][data-layout='top-right'] .lm__text {
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 12cqw 10cqw 0 14cqw;
+}
+
+.letter-mark.lm-random[data-script][data-layout='left'] .lm__text {
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 16cqw 0 10cqw;
+}
+
+.letter-mark.lm-random[data-script][data-layout='right'] .lm__text {
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 10cqw 0 16cqw;
+}
+
+.letter-mark.lm-random[data-script][data-layout='top'] .lm__text {
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10cqw 7cqw 12cqw;
+}
+
+.letter-mark.lm-random[data-script][data-layout='bottom'] .lm__text {
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12cqw 7cqw 10cqw;
+}

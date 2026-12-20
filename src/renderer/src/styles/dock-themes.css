@@ -1,0 +1,534 @@
+/* ==========================================================================
+   FloatDock visual themes
+   01 Neumorphism · 02 Minimalism & Swiss · 03 Brutalism
+   ========================================================================== */
+
+/* ============================ 01 · Neumorphism =========================== */
+
+.theme-neu {
+  color: #3f4b61;
+  --neu-bg: #e9edf3;
+  --neu-accent: #3f66f2;
+  --neu-shadow-dark: rgba(158, 169, 188, 0.72);
+  --neu-shadow-light: rgba(255, 255, 255, 0.96);
+}
+
+.theme-neu .ball {
+  border-radius: 50%;
+  color: #46536b;
+  background: linear-gradient(145deg, #f8fafd 0%, #e3e8f0 100%);
+  box-shadow:
+    10px 10px 22px var(--neu-shadow-dark),
+    -10px -10px 22px var(--neu-shadow-light),
+    inset 1px 1px 1px rgba(255, 255, 255, 0.85);
+}
+
+.theme-neu .ball {
+  --mark-accent: var(--neu-accent);
+}
+
+.theme-neu .ball:hover {
+  color: var(--neu-accent);
+  transform: translateY(-1px);
+  box-shadow:
+    11px 11px 22px var(--neu-shadow-dark),
+    -11px -11px 22px var(--neu-shadow-light),
+    inset 1px 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.theme-neu .ball:active,
+.theme-neu[data-phase='expanded'] .ball {
+  color: var(--neu-accent);
+  transform: scale(0.98);
+  background: #e9edf3;
+  box-shadow:
+    6px 6px 12px rgba(158, 169, 188, 0.68),
+    -6px -6px 12px var(--neu-shadow-light),
+    inset 4px 4px 8px rgba(163, 174, 194, 0.62),
+    inset -4px -4px 8px rgba(255, 255, 255, 0.96);
+}
+
+.theme-neu .ball:focus-visible {
+  outline: 2px solid rgba(63, 102, 242, 0.7);
+  outline-offset: 4px;
+}
+
+.theme-neu .ball.is-dragging {
+  transform: scale(1.04);
+  transition: none;
+}
+
+.theme-neu .cluster__grid {
+  padding: 18px;
+  gap: 16px;
+  border-radius: 32px;
+  background: var(--neu-bg);
+  box-shadow:
+    16px 16px 34px rgba(122, 134, 156, 0.46),
+    -12px -12px 28px rgba(255, 255, 255, 0.92),
+    inset 1px 1px 1px rgba(255, 255, 255, 0.75);
+}
+
+.theme-neu .tile {
+  border-radius: 20px;
+  color: #4a5670;
+  background: var(--neu-bg);
+  box-shadow:
+    6px 6px 12px rgba(163, 174, 193, 0.74),
+    -6px -6px 12px var(--neu-shadow-light);
+}
+
+.theme-neu .tile__face {
+  width: 33px;
+  height: 33px;
+}
+
+.theme-neu .tile:hover {
+  color: var(--neu-accent);
+  transform: translateY(-2px);
+  box-shadow:
+    8px 8px 16px rgba(163, 174, 193, 0.76),
+    -8px -8px 16px var(--neu-shadow-light);
+}
+
+.theme-neu .tile:active,
+.theme-neu .tile.is-launching {
+  color: var(--neu-accent);
+  transform: translateY(0);
+  box-shadow:
+    inset 4px 4px 9px rgba(163, 174, 193, 0.7),
+    inset -4px -4px 9px rgba(255, 255, 255, 0.95);
+}
+
+.theme-neu .tile:focus-visible {
+  outline: 2px solid rgba(63, 102, 242, 0.65);
+  outline-offset: 3px;
+}
+
+.theme-neu .tile__name {
+  top: calc(100% + 8px);
+  padding: 6px 11px;
+  border-radius: 12px;
+  background: var(--neu-bg);
+  color: #46536b;
+  font-weight: 700;
+  box-shadow:
+    5px 5px 11px rgba(158, 169, 188, 0.6),
+    -5px -5px 11px rgba(255, 255, 255, 0.95);
+}
+
+.theme-neu .tile__status {
+  top: 8px;
+  right: 8px;
+  background: var(--neu-accent);
+  box-shadow: 0 0 0 3px rgba(63, 102, 242, 0.16);
+}
+
+
+
+
+
+.theme-neu .cluster__empty {
+  border: 0;
+  border-radius: 20px;
+  background: var(--neu-bg);
+  color: #48546c;
+  box-shadow:
+    inset 4px 4px 9px rgba(163, 174, 193, 0.62),
+    inset -4px -4px 9px rgba(255, 255, 255, 0.92);
+  backdrop-filter: none;
+}
+
+.theme-neu .toast {
+  background: var(--neu-bg);
+  color: var(--neu-accent);
+  border: 0;
+  border-radius: 16px;
+  backdrop-filter: none;
+  box-shadow:
+    8px 8px 18px rgba(122, 134, 156, 0.5),
+    -6px -6px 14px rgba(255, 255, 255, 0.92);
+}
+
+.theme-neu .toast--error {
+  color: #c0392b;
+}
+
+/* ============================ 02 · Swiss ================================= */
+
+.theme-swiss {
+  color: #111111;
+  font-family: 'Helvetica Neue', 'Inter', 'Segoe UI', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.theme-swiss .ball {
+  border-radius: 50%;
+  color: #111111;
+  background: #fbfaf6;
+  border: 1.5px solid #111111;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.17);
+}
+
+.theme-swiss .ball {
+  --mark-accent: #e63324;
+}
+
+.theme-swiss .ball .ball-mark__cross i {
+  border-radius: 0;
+  height: 2.4px;
+}
+
+.theme-swiss .ball:hover {
+  background: #111111;
+  color: #fbfaf6;
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 #e63324;
+}
+
+.theme-swiss .ball:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 #e63324;
+}
+
+.theme-swiss[data-phase='expanded'] .ball,
+.theme-swiss[data-phase='expanded'] .ball:hover {
+  background: #e63324;
+  color: #ffffff;
+  border-color: #111111;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #111111;
+}
+
+.theme-swiss .ball.is-dragging {
+  transform: scale(1.04);
+  box-shadow: 3px 3px 0 #e63324;
+}
+
+.theme-swiss .ball:focus-visible {
+  outline: 2px solid #e63324;
+  outline-offset: 3px;
+}
+
+.theme-swiss .cluster__grid {
+  gap: 12px;
+}
+
+.theme-swiss .tile {
+  justify-content: center;
+  color: #111111;
+  background: #fbfaf6;
+  border: 1.5px solid #111111;
+  border-radius: 2px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+}
+
+.theme-swiss .tile__index {
+  display: block;
+  position: absolute;
+  top: 6px;
+  left: 7px;
+  z-index: 3;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: currentColor;
+  opacity: 0.82;
+  pointer-events: none;
+}
+
+.theme-swiss .tile__face {
+  width: 31px;
+  height: 31px;
+  margin-top: 4px;
+}
+
+.theme-swiss .tile:hover {
+  background: #111111;
+  color: #fbfaf6;
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 #e63324;
+}
+
+.theme-swiss .tile:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #e63324;
+}
+
+.theme-swiss .tile:focus-visible {
+  outline: 2px solid #e63324;
+  outline-offset: 2px;
+}
+
+.theme-swiss .tile__name {
+  top: calc(100% + 9px);
+  padding: 6px 9px;
+  border-radius: 0;
+  background: #111111;
+  color: #fbfaf6;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 #e63324;
+  backdrop-filter: none;
+}
+
+.theme-swiss .tile__status {
+  top: auto;
+  right: 6px;
+  bottom: 6px;
+  background: #e63324;
+  box-shadow: none;
+}
+
+.theme-swiss .tile.is-running {
+  border-color: #e63324;
+}
+
+
+
+
+
+.theme-swiss .cluster__empty {
+  border-radius: 2px;
+  background: #fbfaf6;
+  color: #111111;
+  border: 1.5px solid #111111;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+  backdrop-filter: none;
+}
+
+.theme-swiss .toast {
+  border-radius: 0;
+  background: #111111;
+  color: #ffffff;
+  border: 0;
+  border-left: 4px solid #e63324;
+  box-shadow: 4px 4px 0 rgba(17, 17, 17, 0.22);
+  font-weight: 700;
+}
+
+.theme-swiss .toast--error {
+  background: #e63324;
+  border-left-color: #111111;
+}
+
+/* ============================ 03 · Brutalism ============================= */
+
+.theme-brutal {
+  color: #0a0a0a;
+  font-family: 'Arial Black', 'Arial Bold', Arial, 'Microsoft YaHei', 'PingFang SC', sans-serif;
+}
+
+.theme-brutal .ball {
+  border-radius: 16px;
+  color: #0a0a0a;
+  background: #ffe500;
+  border: 3px solid #0a0a0a;
+  box-shadow: 6px 6px 0 #0a0a0a;
+}
+
+.theme-brutal .ball {
+  --mark-accent: #ff5ca8;
+}
+
+.theme-brutal .ball .ball-mark__cross i {
+  height: 3.2px;
+  border-radius: 0;
+}
+
+.theme-brutal .ball:hover {
+  background: #ffffff;
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 #0a0a0a;
+}
+
+.theme-brutal .ball:active {
+  transform: translate(3px, 3px);
+  box-shadow: 3px 3px 0 #0a0a0a;
+}
+
+.theme-brutal[data-phase='expanded'] .ball,
+.theme-brutal[data-phase='expanded'] .ball:hover {
+  background: #ff5ca8;
+  transform: translate(3px, 3px);
+  box-shadow: 3px 3px 0 #0a0a0a;
+}
+
+.theme-brutal .ball.is-dragging {
+  transform: translate(-2px, -2px) rotate(-2deg);
+  box-shadow: 8px 8px 0 #0a0a0a;
+  transition: none;
+}
+
+.theme-brutal .ball:focus-visible {
+  outline: 3px solid #0a0a0a;
+  outline-offset: 4px;
+}
+
+.theme-brutal .cluster {
+  gap: 11px;
+}
+
+.theme-brutal .cluster__grid {
+  padding: 16px;
+  gap: 16px;
+  border-radius: 0;
+  background: #f5efdf;
+  border: 3px solid #0a0a0a;
+  box-shadow: 8px 8px 0 #0a0a0a;
+}
+
+.theme-brutal .tile {
+  border-radius: 0;
+  border: 3px solid #0a0a0a;
+  background: #ffe500;
+  color: #0a0a0a;
+  box-shadow: 4px 4px 0 #0a0a0a;
+  padding: 0 0 20px;
+  overflow: hidden;
+  justify-content: center;
+  font-family: inherit;
+}
+
+.theme-brutal .tile:nth-child(4n + 2) {
+  background: #ffffff;
+}
+
+.theme-brutal .tile:nth-child(4n + 3) {
+  background: #ff5ca8;
+}
+
+.theme-brutal .tile:nth-child(4n + 4) {
+  background: #86e7ff;
+}
+
+.theme-brutal .tile__face {
+  width: 29px;
+  height: 29px;
+  margin-top: -2px;
+}
+
+.theme-brutal .tile:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #0a0a0a;
+}
+
+.theme-brutal .tile:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #0a0a0a;
+}
+
+.theme-brutal .tile:focus-visible {
+  outline: 3px solid #0a0a0a;
+  outline-offset: 3px;
+}
+
+.theme-brutal .tile__index {
+  display: none;
+}
+
+.theme-brutal .tile__name,
+.theme-brutal .tile:hover .tile__name,
+.theme-brutal .tile:focus-visible .tile__name {
+  position: absolute;
+  top: auto;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  display: block;
+  max-width: none;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 0;
+  background: #0a0a0a;
+  color: #ffffff;
+  font-family: 'Arial Black', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 1;
+  transform: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  pointer-events: none;
+}
+
+.theme-brutal .tile.is-running .tile__name {
+  background: #0a0a0a;
+  color: #ffe500;
+}
+
+.theme-brutal .tile__status {
+  top: 5px;
+  right: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 0;
+  background: #0a0a0a;
+  box-shadow: 0 0 0 2px #ffe500;
+}
+
+.theme-brutal .tile.is-running .tile__status {
+  animation: status-blink 1s steps(2, end) infinite;
+}
+
+
+
+
+
+.theme-brutal .cluster__empty {
+  border-radius: 0;
+  border: 3px solid #0a0a0a;
+  background: #ffffff;
+  color: #0a0a0a;
+  box-shadow: 4px 4px 0 #0a0a0a;
+  backdrop-filter: none;
+  font-family: inherit;
+}
+
+.theme-brutal .toast {
+  border-radius: 0;
+  background: #ffe500;
+  color: #0a0a0a;
+  border: 3px solid #0a0a0a;
+  box-shadow: 5px 5px 0 #0a0a0a;
+  font-family: inherit;
+  font-weight: 800;
+  padding: 8px 14px;
+  backdrop-filter: none;
+}
+
+.theme-brutal .toast--error {
+  background: #ff5ca8;
+  color: #0a0a0a;
+  border-color: #0a0a0a;
+}
+
+@keyframes status-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.25;
+  }
+}
+
+/* ====================== Ball shape (global preference) ==================== */
+
+.overlay[data-ball-shape='circle'] .ball {
+  border-radius: 50%;
+}
+
+.overlay[data-ball-shape='rounded'] .ball {
+  border-radius: 20px;
+}

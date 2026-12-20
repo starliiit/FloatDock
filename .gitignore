@@ -1,0 +1,14 @@
+node_modules/
+out/
+release/
+release-tauri/
+dist/
+tauri/node_modules/
+tauri/src-tauri/target/
+tauri/src-tauri/gen/
+*.log
+npm-install.log
+tests/.tmp/
+docs/.tmp/
+.DS_Store
+Thumbs.db
